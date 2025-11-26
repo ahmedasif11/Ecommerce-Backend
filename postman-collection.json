@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "Ecommerce Voucher & Promotion API",
+    "description": "API collection for managing vouchers, promotions, and orders",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Vouchers",
+      "item": [
+        {
+          "name": "Create Voucher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"discountType\": \"percentage\",\n  \"discountValue\": 10,\n  \"expirationDate\": \"2024-12-31T23:59:59.000Z\",\n  \"usageLimit\": 100,\n  \"minOrderValue\": 50\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vouchers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vouchers"]
+            }
+          }
+        },
+        {
+          "name": "Get All Vouchers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/vouchers?isActive=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vouchers"],
+              "query": [
+                {
+                  "key": "isActive",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Voucher by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/vouchers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vouchers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "voucher_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Voucher",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vouchers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vouchers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "voucher_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Voucher",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/vouchers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vouchers", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "voucher_id_here"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Promotions",
+      "item": [
+        {
+          "name": "Create Promotion",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"discountType\": \"fixed\",\n  \"discountValue\": 20,\n  \"expirationDate\": \"2024-12-31T23:59:59.000Z\",\n  \"usageLimit\": 50,\n  \"eligibleItems\": [\"product_id_here\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/promotions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "promotions"]
+            }
+          }
+        },
+        {
+          "name": "Get All Promotions",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/promotions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "promotions"]
+            }
+          }
+        },
+        {
+          "name": "Get Promotion by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/promotions/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "promotions", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "promotion_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Promotion",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/promotions/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "promotions", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "promotion_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Promotion",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/promotions/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "promotions", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "promotion_id_here"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Apply Discounts to Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"507f1f77bcf86cd799439011\",\n  \"items\": [\n    {\n      \"productId\": \"507f1f77bcf86cd799439012\",\n      \"category\": \"507f1f77bcf86cd799439013\",\n      \"price\": 100,\n      \"quantity\": 2\n    }\n  ],\n  \"voucherCode\": \"VCH-ABC123\",\n  \"promotionCodes\": [\"PRM-XYZ789\"]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/apply-discount",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "apply-discount"]
+            }
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders"]
+            }
+          }
+        },
+        {
+          "name": "Get User Orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/user/:userId",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", "user", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": "user_id_here"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Order by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/orders/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "orders", ":id"],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "order_id_here"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
+
+
